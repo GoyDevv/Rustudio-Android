@@ -10,7 +10,7 @@
   </a>
 </p>
 
-> This is an Android port of [rustudio](https://github.com/rustudio-org/rustudio), make sure to check out the original repository
+> This is an Android port of [rustudio](https://github.com/rustudio-org/rustudio), make sure to check out the original repository.
 
 **A native Android Roblox Studio, written in Rust.**
 
@@ -22,7 +22,7 @@ Rustudio for Android is currently in beta and is still under active development.
 
 ![Playing a test place in rustudio](docs/images/play.png)
 
-> Contributions are welcome! Please read [CONTRIBUTING.md](CONTRIBUTING.md) before submitting a pull request. You can also join our [Discord server](https://discord.gg/8EX6cpgsRx) for help, discussions, and bug reports.
+> Contributions are welcome, please read [CONTRIBUTING.md](CONTRIBUTING.md) before submitting a pull request. You can also join our [Discord server](https://discord.gg/8EX6cpgsRx) for help, discussions, and bug reports.
 
 ## Features
 
@@ -41,7 +41,7 @@ For more information about rendering and engine support, see [Android Documentat
 
 ## Installation
 
-Prebuilt APKs are available on the Github [Releases](https://github.com/GoyDevv/Rustudio-Android/releases) page, the available APKs are:
+Prebuilt APKs are available on the GitHub [Releases](https://github.com/GoyDevv/Rustudio-Android/releases) page. The available APKs are:
 
 | APK | Architecture |
 |---|---|
@@ -52,12 +52,14 @@ Prebuilt APKs are available on the Github [Releases](https://github.com/GoyDevv/
 | `rustudio-v*.*.*-universal.apk` | All supported architectures |
 
 **Architecture-specific limitations:**
+
 - `armeabi-v7a`: No Turnip/PanVK driver switching or native Luau code.
 - `x86`: No native Luau code.
 
 ### Installing
 
 **On Android:**
+
 1. Download the APK matching your device's architecture.
 2. Open the downloaded file.
 3. Follow the Android installation prompts.
@@ -78,24 +80,32 @@ Use the `x86_64` APK for most modern emulators, or the universal APK if you're u
 
 - Rust stable toolchain (1.95+)
 - Android SDK and NDK
-- Android target for Rust
+- Android targets for Rust
 
-### Build (64 bit architectures)
+### Build (64-bit architectures)
 
-Install the required Rust target and `xbuild`:
+Install both required Rust targets and `xbuild`:
 
 ```bash
-rustup target add aarch64-linux-android
+rustup target add aarch64-linux-android x86_64-linux-android
 cargo install xbuild
 ```
 
-Build the release APK:
+Build for **ARM64 (`arm64-v8a`)**:
 
 ```bash
 CARGO_PROFILE_RELEASE_LTO=thin x build -p rustudio-android --platform android --arch arm64 --format apk --release
 ```
 
-### Build (32 bit architectures
+Or build for **x86_64**:
+
+```bash
+CARGO_PROFILE_RELEASE_LTO=thin x build -p rustudio-android --platform android --arch x64 --format apk --release
+```
+
+Both commands generate an APK at `target/x/release/android/rustudio-android.apk`.
+
+### Build (32-bit architectures)
 
 `xbuild` builds the `arm64` and `x64` architectures. The `armeabi-v7a` and `x86` libraries must be built separately using the Android NDK.
 
@@ -131,6 +141,7 @@ See [CREDITS.md](CREDITS.md) for asset attributions, licenses, and vendored crat
 Contributions are welcome! Before submitting a pull request, please read [CONTRIBUTING.md](CONTRIBUTING.md).
 
 It covers:
+
 - Android build setup.
 - Mobile development guidelines.
 - Graphics and rendering requirements.
