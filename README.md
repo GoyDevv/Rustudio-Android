@@ -1,8 +1,8 @@
-# rustudio (Android)
-
 <p align="center">
   <img src="assets/icons/rustudio-256.png" width="128" alt="rustudio icon">
 </p>
+
+<h1 align="center">rustudio (Android)</h1>
 
 <p align="center">
   <a href="https://discord.gg/8EX6cpgsRx">
