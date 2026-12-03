@@ -318,7 +318,6 @@ jobs:
             fetch_aar versionedparcelable-1.1.1 "$GM/androidx/versionedparcelable/versionedparcelable/1.1.1/versionedparcelable-1.1.1.aar"
             fetch_aar lifecycle-runtime-2.6.2 "$GM/androidx/lifecycle/lifecycle-runtime/2.6.2/lifecycle-runtime-2.6.2.aar"
             fetch_jar lifecycle-common-2.6.2 "$GM/androidx/lifecycle/lifecycle-common/2.6.2/lifecycle-common-2.6.2.jar"
-            fetch_jar arch-core-common-2.2.0 "$GM/androidx/arch/core/core-common/2.2.0/arch-core-common-2.6.2.jar"
             fetch_jar arch-core-common-2.2.0 "$GM/androidx/arch/core/core-common/2.2.0/core-common-2.2.0.jar"
             fetch_jar listenablefuture-1.0 "$MC/com/google/guava/listenablefuture/1.0/listenablefuture-1.0.jar"
             fetch_jar kotlin-stdlib-1.8.22 "$MC/org/jetbrains/kotlin/kotlin-stdlib/1.8.22/kotlin-stdlib-1.8.22.jar"
@@ -699,7 +698,7 @@ jobs:
           set -euo pipefail
 
           cd dist
-          sha256sum ./*.apk > SHA256SUMS.txt
+          sha256sum ./rustudio-v*.apk > SHA256SUMS.txt
 
           {
             echo "## Android APK Builds"
@@ -707,7 +706,7 @@ jobs:
             echo "| APK | Size |"
             echo "|---|---:|"
 
-            for APK in *.apk; do
+            for APK in rustudio-v*.apk; do
               SIZE=$(du -h "$APK" | cut -f1)
               echo "| $APK | $SIZE |"
             done
